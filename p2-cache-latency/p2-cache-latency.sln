@@ -1,0 +1,24 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "p2-cache-latency", "p2-cache-latency.vcxproj", "{E31C20A3-3EBE-4229-8449-58F03353B098}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E31C20A3-3EBE-4229-8449-58F03353B098}.Debug|x64.ActiveCfg = Debug|x64
+		{E31C20A3-3EBE-4229-8449-58F03353B098}.Debug|x64.Build.0 = Debug|x64
+		{E31C20A3-3EBE-4229-8449-58F03353B098}.Release|x64.ActiveCfg = Release|x64
+		{E31C20A3-3EBE-4229-8449-58F03353B098}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0B945217-8B4A-46B8-852F-25C33BD70AA0}
+	EndGlobalSection
+EndGlobal

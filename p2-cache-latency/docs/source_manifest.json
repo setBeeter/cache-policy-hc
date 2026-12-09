@@ -1,0 +1,35 @@
+{
+  "ihc": {
+    "implementation": "ihc-v2-long-survival",
+    "origin": "IntervalRemodelV2",
+    "model": "long-survival",
+    "candidate_policy": "spread",
+    "mapping": "contiguous",
+    "alpha": 0.5,
+    "partition_blocks": 128
+  },
+  "3lcache": {
+    "origin": "https://github.com/optiq-lab/3L-Cache/tree/main/3LCache",
+    "variant": "Windows integration copy"
+  },
+  "score": {
+    "origin": "LatencyP2/native/revised_v1"
+  },
+  "score-inc": {
+    "origin": "LatencyP2/native/score_incremental_v1"
+  },
+  "cachetier": {
+    "origin": "LatencyP2/native/revised_v1"
+  },
+  "tdc": {
+    "origin": "LatencyP2/native/revised_v1"
+  },
+  "lru": {
+    "origin": "https://github.com/setBeeter/cache-policy",
+    "variant": "LatencyP2 baseline copy"
+  },
+  "lfu": {
+    "origin": "https://github.com/1a1a11a/libCacheSim",
+    "variant": "LatencyP2 adapted LFU.cpp copy"
+  }
+}

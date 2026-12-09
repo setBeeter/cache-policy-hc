@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003" DefaultTargets="Build">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{E31C20A3-3EBE-4229-8449-58F03353B098}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <RootNamespace>p2-cache-latency</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>p2-cache-latency</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Label="Configuration" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <LatencyEntryFile Condition="'$(LatencyEntryFile)'==''">latency_p2.cpp</LatencyEntryFile>
+    <LatencyTargetName Condition="'$(LatencyTargetName)'==''">p2-cache-latency</LatencyTargetName>
+    <LatencyVariant Condition="'$(LatencyVariant)'==''">benchmark</LatencyVariant>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\$(LatencyVariant)\</IntDir>
+    <TargetName>$(LatencyTargetName)</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(ProjectDir)build\$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\$(LatencyVariant)\</IntDir>
+    <TargetName>$(LatencyTargetName)</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <OpenMPSupport>true</OpenMPSupport>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ProjectDir)native;$(ProjectDir)third_party\3L-Cache\3LCache;$(ProjectDir)third_party\3L-Cache\libCacheSim\dataStructure\sparsepp;$(ProjectDir)third_party\3L-Cache\scripts\LightGBM\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>$(ProjectDir)third_party\3L-Cache\scripts\LightGBM\windows\x64\Debug;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>lightgbm.lib;vcompd.lib;ws2_32.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <OpenMPSupport>true</OpenMPSupport>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalIncludeDirectories>$(ProjectDir)native;$(ProjectDir)third_party\3L-Cache\3LCache;$(ProjectDir)third_party\3L-Cache\libCacheSim\dataStructure\sparsepp;$(ProjectDir)third_party\3L-Cache\scripts\LightGBM\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <AdditionalLibraryDirectories>$(ProjectDir)third_party\3L-Cache\scripts\LightGBM\windows\x64\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>lightgbm.lib;vcomp.lib;ws2_32.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClInclude Include="native\baselines_v1\lru.h" />
+    <ClInclude Include="native\baselines_v1\abstractRank.hpp" />
+    <ClInclude Include="native\baselines_v1\lfu_compat.h" />
+    <ClInclude Include="native\baselines_v1\baseline_adapter.h" />
+    <ClInclude Include="native\score_incremental_v1\score_incremental.h" />
+    <ClInclude Include="benchmark_io.h" />
+    <ClInclude Include="native\revised_v1\TraceLine.h" />
+    <ClInclude Include="native\revised_v1\score.h" />
+    <ClInclude Include="native\revised_v1\TDC.h" />
+    <ClInclude Include="native\revised_v1\tiercache.h" />
+    <ClInclude Include="native\revised_v1\bloomfilter.h" />
+    <ClInclude Include="native\revised_v1\histogram.h" />
+    <ClInclude Include="native\ihc.h" />
+    <ClInclude Include="third_party\3L-Cache\3LCache\TLCache.h" />
+    <ClInclude Include="third_party\3L-Cache\3LCache\cache.h" />
+    <ClInclude Include="third_party\3L-Cache\3LCache\request.h" />
+    <ClInclude Include="third_party\3L-Cache\libCacheSim\dataStructure\sparsepp\spp.h" />
+    <ClInclude Include="third_party\3L-Cache\scripts\LightGBM\include\LightGBM\c_api.h" />
+    <ClInclude Include="native\region_model.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(LatencyEntryFile)" />
+    <ClCompile Include="native\baselines_v1\lru.cpp" />
+    <ClCompile Include="native\baselines_v1\LFU.cpp" />
+    <ClCompile Include="native\baselines_v1\lfu_compat.cpp" />
+    <ClCompile Include="native\score_incremental_v1\score_incremental.cpp" />
+    <ClCompile Include="native\revised_v1\score.cpp" />
+    <ClCompile Include="native\revised_v1\TDC.cpp" />
+    <ClCompile Include="native\revised_v1\tiercache.cpp" />
+    <ClCompile Include="native\ihc.cpp" />
+    <ClCompile Include="third_party\3L-Cache\3LCache\TLCache.cpp" />
+    <ClCompile Include="native\region_model.cpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets" />
+  <ItemGroup>
+    <BenchmarkManifest Include="docs\source_manifest.json" />
+    <BenchmarkManifest Include="docs\revision_manifest.json" />
+  </ItemGroup>
+  <Target Name="CopyBenchmarkManifests" AfterTargets="Build">
+    <Copy SourceFiles="@(BenchmarkManifest)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
+  </Target>
+</Project>
